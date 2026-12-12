@@ -2,7 +2,7 @@
 // GitHub 주소: git으로 publish 후 아래 URL을 실제 주소로 교체하세요
 // 예: 'https://github.com/jpdstyle/my-christmas-tree'
 // ============================================================
-const GITHUB_URL = 'https://github.com/YOUR_USERNAME/YOUR_REPO';
+const GITHUB_URL = 'https://jay-cho-kor.github.io/my-game/';
 
 // ============================================================
 // STATE
