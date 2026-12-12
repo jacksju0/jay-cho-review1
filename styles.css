@@ -1,0 +1,570 @@
+:root {
+  --bg:     #0a1628;
+  --bg2:    #0d1f38;
+  --red:    #c0392b;
+  --gold:   #c9a227;
+  --green:  #236b35;
+  --text:   #ecf0f1;
+  --muted:  #7f9eb8;
+  --border: #1e3050;
+  --card:   #0f2240;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* ── SCREENS ── */
+.screen {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  display: flex;
+  flex-direction: column;
+}
+.screen.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ── INTRO ── */
+#screen-intro {
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 20%, #0f2a4a 0%, #07101d 100%);
+}
+
+.intro-wrap {
+  text-align: center;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.intro-tree-emoji {
+  font-size: 80px;
+  line-height: 1;
+  animation: treeBob 2.5s ease-in-out infinite;
+}
+
+@keyframes treeBob {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+.intro-title {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #fff;
+  text-shadow: 0 0 24px rgba(201,162,39,0.5);
+}
+
+.intro-desc {
+  font-size: 0.95rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.intro-icons {
+  display: flex;
+  gap: 14px;
+  font-size: 1.5rem;
+  margin: 4px 0;
+}
+
+/* ── BUTTONS ── */
+.btn-primary {
+  padding: 14px 36px;
+  background: var(--red);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+  box-shadow: 0 4px 16px rgba(192,57,43,0.4);
+  transition: transform 0.1s, box-shadow 0.1s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-primary:active { transform: scale(0.96); box-shadow: none; }
+
+.btn-secondary {
+  padding: 12px 28px;
+  background: transparent;
+  color: var(--gold);
+  border: 2px solid var(--gold);
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s, background 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-secondary:active { transform: scale(0.96); background: rgba(201,162,39,0.1); }
+
+.btn-outline {
+  padding: 12px 28px;
+  background: transparent;
+  color: var(--muted);
+  border: 1.5px solid var(--border);
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-outline:active { transform: scale(0.96); }
+
+/* ── GAME HUD ── */
+.game-hud {
+  flex: 0 0 54px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 8px;
+  background: rgba(0,0,0,0.35);
+  border-bottom: 1px solid var(--border);
+}
+
+.progress-dots {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.progress-dots .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid var(--muted);
+  transition: background 0.3s;
+}
+.progress-dots .dot.done {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.progress-dots .dot.current {
+  background: var(--red);
+  border-color: var(--red);
+  box-shadow: 0 0 6px var(--red);
+}
+
+.hud-title {
+  flex: 1;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #cce;
+}
+
+.hud-timer {
+  flex-shrink: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  min-width: 36px;
+  text-align: right;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+.hud-timer.urgent { color: var(--red); animation: timerPulse 0.5s ease-in-out infinite; }
+
+@keyframes timerPulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+/* ── GAME AREA ── */
+.game-area {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #060f1e;
+}
+
+#game-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.game-dom {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px;
+}
+
+/* ── GAME FOOTER ── */
+.game-footer {
+  flex: 0 0 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  background: rgba(0,0,0,0.25);
+  border-top: 1px solid var(--border);
+}
+
+.game-instruction {
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ── TRANSITION ── */
+#screen-transition {
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 50%, #0f2a4a 0%, #07101d 100%);
+}
+
+.trans-wrap {
+  text-align: center;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.trans-icon { font-size: 72px; line-height: 1; }
+
+.trans-wrap h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.trans-score-text {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gold);
+  background: rgba(201,162,39,0.12);
+  padding: 6px 20px;
+  border-radius: 20px;
+  border: 1px solid rgba(201,162,39,0.3);
+}
+
+.trans-divider { color: var(--muted); font-size: 0.75rem; letter-spacing: 6px; margin: 4px 0; }
+
+.trans-next-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; }
+
+.trans-next-info {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.trans-count {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-top: 8px;
+  animation: countPulse 1s ease-in-out infinite;
+}
+
+@keyframes countPulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.1); }
+}
+
+/* ── RESULT ── */
+#screen-result {
+  background: radial-gradient(ellipse at 50% 0%, #0f2a4a 0%, #07101d 100%);
+  overflow-y: auto;
+}
+
+.result-scroll {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 20px 40px;
+  gap: 20px;
+  min-height: 100%;
+}
+
+.result-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(201,162,39,0.4);
+}
+
+.tree-canvas-wrap {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px var(--border);
+}
+
+#tree-canvas { display: block; }
+
+.result-scores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+  max-width: 320px;
+}
+
+.score-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+.score-item .s-icon { font-size: 1.1rem; flex-shrink: 0; }
+.score-item .s-name { color: var(--muted); flex: 1; font-size: 0.75rem; }
+.score-item .s-val  { font-weight: 700; color: var(--gold); }
+
+.result-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 280px;
+  align-items: center;
+}
+
+/* ── GAME 2: 선물 쌓기 ── */
+.g2-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.g2-round { font-size: 1rem; font-weight: 700; color: var(--gold); min-height: 1.4em; }
+.g2-track {
+  position: relative;
+  width: 72px;
+  height: 220px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.025);
+  overflow: visible;
+}
+.g2-zone {
+  position: absolute;
+  bottom: 10%;
+  width: 100%;
+  height: 28%;
+  background: rgba(192,57,43,0.22);
+  border-top: 2px solid var(--red);
+  border-bottom: 2px solid var(--red);
+  border-radius: 0 0 8px 8px;
+}
+.g2-gift {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2rem;
+  line-height: 1;
+  top: 0;
+  transition: filter 0.1s;
+}
+.g2-tap-btn { font-size: 1.3rem; padding: 18px 52px; }
+
+/* ── GAME 3: 별 타이밍 ── */
+.g3-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.g3-info { font-size: 1rem; font-weight: 700; color: var(--gold); }
+.g3-msg  { font-size: 0.85rem; color: var(--muted); min-height: 1.4em; text-align: center; transition: color 0.25s; }
+.g3-track {
+  position: relative;
+  width: 90%;
+  max-width: 300px;
+  height: 56px;
+  border-radius: 28px;
+  border: 2px solid var(--border);
+  background: rgba(255,255,255,0.025);
+  overflow: hidden;
+}
+.g3-zone {
+  position: absolute;
+  left: 38%;
+  width: 24%;
+  height: 100%;
+  background: rgba(201,162,39,0.18);
+  border-left: 2px solid var(--gold);
+  border-right: 2px solid var(--gold);
+}
+.g3-star {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.7rem;
+  left: 50%;
+}
+.g3-tap-btn { font-size: 1.3rem; padding: 18px 52px; }
+
+/* ── GAME 4: 오너먼트 기억 ── */
+.mem-status {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  text-align: center;
+  min-height: 1.5em;
+}
+.mem-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.mem-btn {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 3px solid rgba(0,0,0,0.25);
+  cursor: pointer;
+  font-size: 2.2rem;
+  opacity: 0.25;
+  transition: transform 0.12s, opacity 0.12s, box-shadow 0.12s;
+  -webkit-tap-highlight-color: transparent;
+}
+.mem-round { font-size: 0.85rem; color: var(--muted); }
+
+/* ── GAME 5: 촛불 켜기 ── */
+.candle-status {
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-align: center;
+  min-height: 1.5em;
+}
+.candle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.candle-grid-20 {
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.candle-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  cursor: pointer;
+  padding: 6px 4px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  transition: border-color 0.2s, transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+}
+.candle-item:active { transform: scale(0.88); }
+.candle-lit { border-color: var(--gold) !important; background: rgba(201,162,39,0.12); }
+.flame { font-size: 1rem; opacity: 0; transition: opacity 0.25s; line-height: 1; }
+.flame.lit { opacity: 1; }
+.candle-body { font-size: 1.5rem; line-height: 1; }
+.c5-count { font-size: 0.9rem; color: var(--muted); }
+
+/* ── GAME 6: 캐럴 리듬 (Falling Beats) ── */
+.g6-bg {
+  position: absolute;
+  inset: 0;
+  background: #060d1a;
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.g6-lane {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 100%;
+  border-left: 1px solid rgba(201,162,39,0.18);
+  border-right: 1px solid rgba(201,162,39,0.18);
+}
+.g6-hit-zone {
+  position: absolute;
+  top: 75%;
+  transform: translateY(-50%);
+  left: -10px; right: -10px;
+  height: 50px;
+  border: 3px solid var(--red);
+  border-radius: 10px;
+  background: rgba(192,57,43,0.14);
+  box-shadow: 0 0 20px rgba(192,57,43,0.4);
+}
+.g6-marker {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 3px solid rgba(255,255,255,0.75);
+  box-shadow: 0 0 14px rgba(201,162,39,0.55);
+  transition: background 0.08s, opacity 0.15s;
+}
+.g6-marker.hit    { background: #27ae60; box-shadow: 0 0 22px rgba(39,174,96,0.8); }
+.g6-marker.missed { background: #333; opacity: 0.25; box-shadow: none; }
+.g6-hud {
+  position: absolute;
+  bottom: 7%;
+  left: 0; right: 0;
+  text-align: center;
+  pointer-events: none;
+}
+.g6-fb {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gold);
+  opacity: 0.3;
+  transition: opacity 0.08s;
+  min-height: 1.5em;
+}
+.g6-sc { font-size: 1.3rem; font-weight: 800; color: var(--text); }
