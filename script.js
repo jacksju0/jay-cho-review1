@@ -596,7 +596,7 @@ const game4 = {
         this._setStatus(`✅ 라운드 ${this.round} 완료!`);
         this._setBtns(false);
         if (this.round < this.maxRounds) this._t(900, () => this._nextRound());
-        else { this.phase='done'; this._setStatus('🎉 완벽! 모두 완료!'); }
+        else { this.phase='done'; this._setStatus('🎉 완벽! 모두 완료!'); this._t(1200, () => forceEndCurrentGame()); }
       }
     } else {
       this._highlight(idx, true);
