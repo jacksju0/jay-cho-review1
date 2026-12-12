@@ -1091,8 +1091,44 @@ function showResult() {
   const ctx = treeCanvas.getContext('2d');
   drawTree(ctx);
 
+  // Replay challenge hint
+  const hintEl = $id('replay-hint');
+  if (hintEl) hintEl.innerHTML = _replayHint();
+
   showScreen('screen-result');
   playChristmasMusic();
+}
+
+function _replayHint() {
+  const r = gameResults;
+  const hints = [];
+
+  if (r.snow >= 75)      hints.push({ e:'⛄', msg:'이번엔 연탄만 피해서 눈 없는 트리에 도전해볼까요?' });
+  else if (r.snow <= 25) hints.push({ e:'🌨', msg:'눈을 더 많이 받으면 눈 덮인 트리가 완성돼요!' });
+
+  if (r.gifts >= 75)      hints.push({ e:'🎁', msg:'이번엔 선물 딱 1개만 성공시키는 미니멀 트리는 어떨까요?' });
+  else if (r.gifts <= 25) hints.push({ e:'🎁', msg:'선물을 더 많이 쌓으면 트리 아래가 풍성해져요!' });
+
+  if (r.star >= 75)       hints.push({ e:'⭐', msg:'별 타이밍을 모두 빗나가면 별 없는 트리가 된대요. 도전?' });
+  else if (r.star <= 25)  hints.push({ e:'⭐', msg:'타이밍을 더 맞추면 꼭대기 별이 훨씬 빛나요!' });
+
+  if (r.ornaments >= 75)      hints.push({ e:'🔮', msg:'오너먼트 없는 미니멀 트리, 의도적으로 틀려보는 건 어떨까요?' });
+  else if (r.ornaments <= 25) hints.push({ e:'🔮', msg:'순서를 더 잘 기억하면 오너먼트가 가득 달려요!' });
+
+  if (r.lights >= 75)      hints.push({ e:'🕯️', msg:'촛불 1개만 켜서 아늑한 분위기 트리에 도전해보세요!' });
+  else if (r.lights <= 25) hints.push({ e:'🕯️', msg:'촛불을 더 많이 켜면 트리가 반짝반짝해져요!' });
+
+  if (r.special >= 75)      hints.push({ e:'🎵', msg:'리듬을 완전히 무시하면 어떤 트리가 될까요?' });
+  else if (r.special <= 25) hints.push({ e:'🎵', msg:'비트에 맞춰 탭하면 별빛 이펙트가 더 화려해져요!' });
+
+  if (hints.length === 0) return '';
+
+  // 최대 2개 무작위 선택
+  hints.sort(() => Math.random() - 0.5);
+  const picks = hints.slice(0, 2);
+
+  return `<div class="replay-hint-title">🔄 다음엔 이런 트리 어때요?</div>` +
+    picks.map(h => `<div class="replay-hint-item"><span>${h.e}</span><span>${h.msg}</span></div>`).join('');
 }
 
 function downloadTree() {

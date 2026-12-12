@@ -359,6 +359,10 @@ html, body {
 .score-item .s-val  { font-weight: 700; color: var(--gold); }
 
 .download-hint { font-size: 0.75rem; color: var(--muted); text-align: center; margin: -4px 0 2px; }
+.replay-hint { width: 100%; max-width: 300px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.replay-hint:empty { display: none; }
+.replay-hint-title { font-size: 0.8rem; font-weight: 700; color: var(--gold); }
+.replay-hint-item { display: flex; gap: 8px; align-items: flex-start; font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
 .result-actions {
   display: flex;
   flex-direction: column;
