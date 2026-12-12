@@ -358,6 +358,7 @@ html, body {
 .score-item .s-name { color: var(--muted); flex: 1; font-size: 0.75rem; }
 .score-item .s-val  { font-weight: 700; color: var(--gold); }
 
+.download-hint { font-size: 0.75rem; color: var(--muted); text-align: center; margin: -4px 0 2px; }
 .result-actions {
   display: flex;
   flex-direction: column;
